@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 
-export const api = axios.create({ baseURL: '/api' });
+const apiBase = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '') || '/api';
+export const api = axios.create({ baseURL: apiBase });
 api.interceptors.request.use(config => {
   const token = sessionStorage.getItem('report-token');
   if (token) config.headers.Authorization = 'Bearer ' + token;
@@ -14,7 +15,11 @@ api.interceptors.response.use(response => response, error => {
   }
   return Promise.reject(error);
 });
-export const message = error => error.response?.data?.message || 'Unable to complete the request. Please try again.';
+export function message(error) {
+  if (error.response?.data?.message) return error.response.data.message;
+  if (error.response?.status === 404) return 'API endpoint unavailable. Check the deployed backend URL.';
+  return 'Unable to complete the request. Please try again.';
+}
 export function useQuery(path, params, live = false) {
   const key = JSON.stringify(params ?? {});
   const [result, setResult] = useState(null);
@@ -51,7 +56,7 @@ export function useReportUpdates(enabled) {
     let retry;
     async function connect() {
       try {
-        const response = await fetch('/api/admin/events', {
+        const response = await fetch(apiBase + '/admin/events', {
           signal: controller.signal,
           headers: { Authorization: 'Bearer ' + sessionStorage.getItem('report-token') },
         });
