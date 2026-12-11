@@ -1,7 +1,10 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 
-const apiBase = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '') || '/api';
+const configuredBase = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '');
+const apiBase = !configuredBase
+  ? '/api'
+  : configuredBase.endsWith('/api') ? configuredBase : configuredBase + '/api';
 export const api = axios.create({ baseURL: apiBase });
 api.interceptors.request.use(config => {
   const token = sessionStorage.getItem('report-token');
