@@ -80,12 +80,8 @@ input[readonly] { @apply bg-slate-50; }
   color: var(--header-blue);
 }
 .content { @apply mx-auto max-w-[1650px] p-4 sm:p-8; }
-.login-page { @apply min-h-dvh grid grid-rows-[1fr_auto]; }
+.login-page { @apply min-h-dvh grid; }
 .login { @apply grid lg:grid-cols-[1.05fr_1fr] bg-white; }
-.login-footer {
-  @apply border-t border-slate-200 bg-slate-50 px-4 pt-3 text-center text-sm text-slate-600;
-  padding-bottom: max(.75rem, env(safe-area-inset-bottom));
-}
 .login-story {
   @apply bg-navy text-white flex flex-col px-7 py-6 lg:px-12 lg:py-9;
   background-image: linear-gradient(180deg, #0b192b38, #0b192b30 32%, #0b192be8 77%, #0b192b 100%),
@@ -145,7 +141,6 @@ tbody tr:hover { @apply bg-slate-50; }
   .login-form h2 { font-size: 1.625rem; }
   .login-form .login-lock { display: none; }
   .login-form input, .login-form .button { min-height: 48px; font-size: 1rem; }
-  .login-footer { border-top: 0; background: transparent; }
 }
 
 @media (width < 40rem) {

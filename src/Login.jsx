@@ -42,6 +42,5 @@ export default function Login({ onLogin }) {
         </form>
       </section>
     </main>
-    <footer className="login-footer">© {new Date().getFullYear()} Gencor Pacific</footer>
   </div>;
 }
